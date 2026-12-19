@@ -1,0 +1,44 @@
+{
+  "type": "list",
+  "headline": "Serra TV",
+  "template": {
+    "type": "separate"
+  },
+  "items": [
+    {
+      "title": "Abrir Serra",
+      "icon": "msx-white:home",
+      "color": "#136c8b",
+      "layout": "1,1,2,4",
+      "action": "link:https://serra-tv.beamybracelet512.chatgpt.site/"
+    },
+    {
+      "title": "TV e entradas",
+      "icon": "msx-white:tv",
+      "color": "#2352a4",
+      "layout": "3,1,2,4",
+      "action": "link:https://serra-tv.beamybracelet512.chatgpt.site/#tv"
+    },
+    {
+      "title": "Ajustes",
+      "icon": "msx-white:settings",
+      "color": "#484487",
+      "layout": "5,1,2,4",
+      "action": "link:https://serra-tv.beamybracelet512.chatgpt.site/#ajustes"
+    },
+    {
+      "title": "Controle",
+      "icon": "msx-white:gamepad",
+      "color": "#226652",
+      "layout": "7,1,2,4",
+      "action": "link:https://serra-tv.beamybracelet512.chatgpt.site/#diagnostico"
+    },
+    {
+      "title": "Desempenho",
+      "icon": "msx-white:speed",
+      "color": "#784373",
+      "layout": "9,1,2,4",
+      "action": "link:https://serra-tv.beamybracelet512.chatgpt.site/#monitor"
+    }
+  ]
+}

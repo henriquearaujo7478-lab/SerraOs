@@ -1,0 +1,17 @@
+#!/bin/sh
+case "$1" in
+ status)
+    uptime
+    grep -E 'MemTotal:|MemAvailable:|MemFree:' /proc/meminfo
+    df -h /tmp /run
+    head -1 /proc/stat
+    ;;
+ controle) /bin/test-controle ;;
+ dispositivos)
+    for nome in graphics drm input sound video4linux net; do
+      echo "$nome:"
+      if [ -d /sys/class/$nome ]; then ls /sys/class/$nome; else echo indisponivel; fi
+    done ;;
+ desligar) poweroff -f ;;
+ *) echo "serra status | controle | dispositivos | desligar"; exit 2 ;;
+esac

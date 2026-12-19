@@ -1,0 +1,27 @@
+header{top:5%}header em{display:none}
+#info{display:none}
+#clock{font-size:1.22em}
+article{top:24%}
+article h1{font-size:3.45em;margin:.16em 0;letter-spacing:-.045em}
+#hint{margin:.5em 0 1em}
+#count{display:none}
+#heading{top:62%;font-size:.89em;letter-spacing:.04em}
+nav{left:6.6%;width:87%;top:70%;height:16%}
+nav button{width:19.3%;margin-right:.7%;border-radius:.42em;padding:0;text-align:center;font-size:.94em;color:white;-webkit-transform:skew(-8deg);transform:skew(-8deg);-webkit-transition:-webkit-transform .14s;transition:transform .14s}
+nav button span{display:block;-webkit-transform:skew(8deg);transform:skew(8deg)}
+nav button svg{margin:0 auto .55em;width:2em;height:2em}
+nav .app0{background:#057968}nav .app1{background:#ca2344}nav .app2{background:#2163c6}nav .app3{background:#425573}nav .app4{background:#7547af}
+nav button:focus,nav button:hover{-webkit-transform:translateY(-.8em) skew(-8deg);transform:translateY(-.8em) skew(-8deg);outline:.16em solid white;outline-offset:.12em}
+body.still nav button,body.still nav button span{transform:none;-webkit-transform:none;-webkit-transition:none;transition:none}
+#quick{position:absolute;top:5%;right:16%;font-size:.82em}
+#quick button{margin-left:.6em;background:#172638;background:rgba(10,22,40,.8);color:#fff;padding:.48em 1em;border-radius:3em}
+#quick button:focus,#quick button:hover{background:white;color:#142035}
+#quick svg{width:1.15em;height:1.15em;vertical-align:middle;margin-right:.5em}
+#panel button:focus{outline:3px solid #92ffdc}
+#panel.studio button.choice{background:rgba(110,146,178,.18)}
+#panel.studio button.choice:focus{background:white;color:#122437}
+#panel video{max-height:410px;max-height:57vh}
+#veil{background:-webkit-linear-gradient(left,rgba(3,11,24,.84),rgba(3,11,24,.04) 85%),-webkit-linear-gradient(bottom,#060d1a,transparent 60%);background:linear-gradient(90deg,rgba(3,11,24,.84),rgba(3,11,24,.04) 85%),linear-gradient(0deg,#060d1a,transparent 60%)}
+body.light #veil{background:rgba(246,250,255,.73)}
+footer{top:91%;font-size:.76em}
+nav button.current{border-bottom:.28em solid white;background-image:-webkit-linear-gradient(top,rgba(255,255,255,.15),transparent);margin-top:-.4em}

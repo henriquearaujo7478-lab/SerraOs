@@ -1,0 +1,22 @@
+#!/bin/sh
+# Sequência artificial, sem abrir dispositivos.
+event(){
+    printf '\000\000\000\000\000\000\000\000%b\000%b%b%b\000\000\000' "$1" "$2" "$3" "$4"
+}
+out=$({
+    event '\001' '\147' '\000' '\001'
+    event '\001' '\140' '\001' '\001'
+    event '\001' '\222' '\001' '\002'
+    event '\001' '\164' '\000' '\000'
+    event '\001' '\036' '\000' '\001'
+    event '\004' '\164' '\000' '\001'
+    event '\001' '\164' '\000' '\003'
+} | serra-controle) || exit 1
+[ "$out" = "Cima pressionado
+OK pressionado
+Canal + repetido
+Power solto" ] || exit 1
+printf 'curto' | serra-controle
+[ "$?" = 2 ] || exit 1
+echo "$out"
+echo SERRA_CONTROLE_OK

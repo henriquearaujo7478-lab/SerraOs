@@ -1,0 +1,29 @@
+#!/bin/sh
+while :; do
+ printf '\033[2J\033[H\033[1;36m  SERRA OS    /    ARMv7    •    SESSÃO EM RAM\033[0m\n\n'
+ echo "  VExpress A9 virtual    |    Linux $(uname -r)"
+ echo
+ echo "  1   Memória e tempo de atividade"
+ echo "  2   Dispositivos e diagnóstico de vídeo"
+ echo "  3   Testar decodificador do controle"
+ echo "  4   Criar ou consultar marcador na RAM"
+ echo "  0   Desligar o SerraOS"
+ echo
+ printf 'Escolha e pressione Enter > '
+ read -r op || exit 1
+ case "$op" in
+  1) serra status ;;
+  2) serra dispositivos; check-tv ;;
+  3) echo 'Eventos simulados enviados ao decodificador ARM'; test-controle ;;
+  4) if [ -f /run/marca ]; then
+       echo 'Marcador desta sessão:'; cat /run/marca
+     else
+       cat /proc/sys/kernel/random/boot_id > /run/marca || exit 1
+       echo 'Marcador criado na RAM'; cat /run/marca
+     fi ;;
+  0) echo 'Encerrando SerraOS'; exec serra desligar ;;
+  *) continue ;;
+ esac
+ printf '\nEnter para voltar > '
+ read -r tecla || exit 1
+done

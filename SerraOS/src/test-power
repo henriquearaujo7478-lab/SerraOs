@@ -1,0 +1,18 @@
+#!/bin/sh
+# Eventos sintéticos ARM32. Nenhuma leitura de dispositivos físicos.
+event(){
+    printf '\000\000\000\000\000\000\000\000%b\000%b\000%b\000\000\000' "$1" "$2" "$3"
+}
+ignore(){
+    event '\001' '\164' '\000'
+    event '\001' '\164' '\002'
+    event '\001' '\163' '\001'
+    event '\004' '\164' '\001'
+}
+ignore | serra-power
+[ "$?" = 1 ] || exit 1
+printf 'incompleto' | serra-power
+[ "$?" = 2 ] || exit 1
+echo SERRA_POWER_NEGATIVOS_OK
+{ ignore; event '\001' '\164' '\001'; } | serra-power || exit 1
+echo SERRA_POWER_PRESS_OK

@@ -1,0 +1,52 @@
+#!/bin/busybox sh
+export PATH=/bin:/sbin
+/bin/busybox --install -s /bin
+mount -t devtmpfs devtmpfs /dev
+mount -t proc proc /proc
+mount -t sysfs sysfs /sys
+mount -t tmpfs -o size=16m tmpfs /run
+mount -t tmpfs -o size=32m tmpfs /tmp
+exec </dev/console >/dev/console 2>&1
+echo "Serra OS | laboratorio ARMv7"
+echo "Linux $(uname -r) / $(uname -m)"
+echo "Placa: $(tr -d '\000' </proc/device-tree/model)"
+grep -E 'MemTotal:|MemAvailable:' /proc/meminfo
+fail(){ echo "FALHA: $1"; poweroff -f; }
+[ "$(uname -m)" = armv7l ] || fail arquitetura
+[ -e /sys/class/tty/ttyAMA0 ] || fail console
+[ -r /proc/1/status ] || fail proc
+echo ok > /run/serra-test
+[ "$(cat /run/serra-test)" = ok ] || fail tmpfs
+[ -e /dev/null ] || fail devtmpfs
+echo SERRA_BOOT_OK
+if grep -q 'serra.ram=' /proc/cmdline; then
+  grep -q '^tmpfs /run tmpfs ' /proc/mounts || fail tmpfs-run
+  grep -q '^tmpfs /tmp tmpfs ' /proc/mounts || fail tmpfs-tmp
+  if grep -q '^/dev/' /proc/mounts; then fail volume; fi
+  for marker in /run/serra-sessao /tmp/serra-sessao /etc/serra-sessao; do
+    [ ! -e "$marker" ] || fail persistencia
+    if grep -q 'serra.ram=criar' /proc/cmdline; then
+      echo temporario > "$marker" || fail escrita
+      [ "$(cat "$marker")" = temporario ] || fail leitura
+      echo "Criado e lido $marker"
+    else
+      echo "Ausente $marker"
+    fi
+  done
+  echo SERRA_RAM_OK
+fi
+if grep -qw serra.test /proc/cmdline; then
+  /bin/test-controle || fail controle
+  /bin/serra status || fail status
+  /bin/check-tv || [ "$?" = 2 ] || fail inventario
+  if grep -q "serra.ram=criar" /proc/cmdline; then
+    /bin/test-power || fail power
+    echo SERRA_TEST_OK
+    exec /bin/serra desligar
+  fi
+  echo SERRA_TEST_OK
+  poweroff -f
+fi
+if grep -qw serra.menu /proc/cmdline; then exec /bin/menu; fi
+echo "Console local. Use serra status, serra dispositivos ou serra desligar."
+while true; do setsid sh -c 'exec sh -i </dev/ttyAMA0 >/dev/ttyAMA0 2>&1'; sleep 1; done

@@ -1,0 +1,18 @@
+#!/bin/sh
+# Inventário passivo. A presença de um nó nunca significa que o hardware passou.
+echo "Modelo descrito pelo kernel:"
+tr -d '\000' </proc/device-tree/model
+echo
+for node in /dev/fb* /dev/fb/0 /sys/module/snd_mtk /dev/dri/card* /dev/video* /dev/snd/pcm* /dev/input/event* /sys/class/rc/rc* /sys/class/drm/*/status; do
+    if [ -e "$node" ]; then echo "Presente: $node"; fi
+done
+grep -m1 "^Features" /proc/cpuinfo
+for info in /proc/fb /proc/asound/cards /proc/asound/pcm /sys/class/graphics/fb*/name /sys/class/input/event*/device/name; do
+    if [ -r "$info" ]; then echo "$info"; cat "$info"; fi
+done
+echo "HDMI RX: sem comprovação de sinal externo"
+echo "Painel LVDS: sem comprovação de imagem"
+echo "Áudio: sem comprovação nos alto-falantes"
+echo "IR e teclas físicas: sem comprovação de eventos"
+echo "RESULTADO: sem liberação para TV"
+exit 2
